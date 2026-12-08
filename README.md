@@ -10,30 +10,30 @@ Repositori eksperimen mini project Pengenalan Pola: membandingkan **EfficientNet
 | `Skenario Percobaan.xlsx` | Rancangan percobaan, 32 kombinasi hiperparameter, hasil tuning, evaluasi berulang, dan uji signifikansi. |
 | `template-jepin.docx` | Template naskah JEPIN (dua kolom A4). |
 | `manuscript/` | Naskah dan gambar. |
-| `results_v2/` | Artefak signifikansi (CSV/JSON) hasil eksekusi. |
+| `results/` | Artefak signifikansi (CSV/JSON) hasil eksekusi. |
 
 ## Peta sel
 
-Setiap sel kode diawali komentar `# [CELL x] ...` sehingga bisa dicari dengan `Ctrl+F` di Colab. Jalankan berurutan.
+Setiap sel kode diawali komentar `# [CELL x] ...`. Nomor `x` sama dengan posisi sel tersebut di dalam notebook, dihitung dari 1, sehingga label sekaligus menunjukkan letaknya. Bisa dicari dengan `Ctrl+F` di Colab, lalu dijalankan berurutan.
 
 | Label | Isi | Perkiraan waktu |
 |---|---|---|
-| `[CELL 0]` | Mount Drive, import, seed | detik |
-| `[CELL 1]` | Lokasi dataset dan folder output | detik |
-| `[CELL 2]` | Audit 962 citra, SHA-256, turunkan `slide_id` | ~1 menit |
-| `[CELL 3a]` | Definisi pembentuk manifest split (P1/P2/P3) | detik |
-| `[CELL 3b]` | Rekap ukuran split semua seed dan lipatan | detik |
-| `[CELL 4]` | Ekstraksi fitur beku EfficientNet-B0 & Swin-T | 5–15 menit (cache: detik) |
-| `[CELL 5a]` | Metrik, pipeline SVM, tuning GridSearchCV | beberapa menit |
-| `[CELL 5b]` | Evaluasi berulang semua protokol | beberapa menit |
-| `[CELL 6a]` | Metrik per kelas dan confusion matrix | detik |
-| `[CELL 6b]` | Bootstrap per slide | ~1 menit |
-| `[CELL 7]` | Simpan artefak dan `run_summary.json` | detik |
-| `[CELL 8]` | Uji signifikansi: 20 seed tambahan (P1, P2) + Wilcoxon | 1–3 menit |
+| `[CELL 5]` | Mount Drive, import, seed | detik |
+| `[CELL 7]` | Lokasi dataset dan folder output | detik |
+| `[CELL 9]` | Audit 962 citra, SHA-256, turunkan `slide_id` | ~1 menit |
+| `[CELL 11]` | Definisi pembentuk manifest split (P1/P2/P3) | detik |
+| `[CELL 12]` | Rekap ukuran split semua seed dan lipatan | detik |
+| `[CELL 15]` | Ekstraksi fitur beku EfficientNet-B0 & Swin-T | 5–15 menit (cache: detik) |
+| `[CELL 17]` | Metrik, pipeline SVM, tuning GridSearchCV | beberapa menit |
+| `[CELL 18]` | Evaluasi berulang semua protokol | beberapa menit |
+| `[CELL 20]` | Metrik per kelas dan confusion matrix | detik |
+| `[CELL 21]` | Bootstrap per slide | ~1 menit |
+| `[CELL 23]` | Simpan artefak dan `run_summary.json` | detik |
+| `[CELL 25]` | Uji signifikansi: 20 seed tambahan (P1, P2) + Wilcoxon | 1–3 menit |
 
-> `[CELL 8]` diperlukan untuk uji formal: dengan 5 seed, uji Wilcoxon dua sisi tidak dapat mencapai p < 0,05 (p minimum eksak 0,0625). Dengan 20 seed, batas itu turun ke 2 × 10⁻⁶ sehingga uji menjadi mungkin.
+> `[CELL 25]` diperlukan untuk uji formal: dengan 5 seed, uji Wilcoxon dua sisi tidak dapat mencapai p < 0,05 (p minimum eksak 0,0625). Dengan 20 seed, batas itu turun ke 2 × 10⁻⁶ sehingga uji menjadi mungkin.
 
-> Bila runtime sudah mati, cukup `Runtime → Run all`. Fitur tersimpan di `feature_cache/`, jadi `[CELL 4]` tidak mengulang ekstraksi.
+> Bila runtime sudah mati, cukup `Runtime → Run all`. Fitur tersimpan di `feature_cache/`, jadi `[CELL 15]` tidak mengulang ekstraksi.
 
 ## Cara menjalankan
 
@@ -41,7 +41,7 @@ Buka `CNN_Swin_SVM_LBC_Experiment.ipynb` di Google Colab, aktifkan GPU (opsional
 
 Notebook mencari kelas `NILM`, `LSIL`, `HSIL`, `SCC` di `/content/drive/MyDrive/dataset_cervical` atau `/content/drive/MyDrive/dataset_lbc`. Sesuaikan `DATA_ROOT` jika perlu.
 
-Output, cache, manifest, dan model disimpan ke `MyDrive/LBC_CNN_Swin_SVM_Results_v2`.
+Output, cache, manifest, dan model disimpan ke `MyDrive/LBC_CNN_Swin_SVM_Results`.
 
 ## Unit pengelompokan: slide, bukan hash
 

@@ -25,7 +25,7 @@ Seluruh angka berasal dari eksekusi `../CNN_Swin_SVM_LBC_Experiment.ipynb` di Go
 - `[LANGKAH 6b]` → `paired_bootstrap_comparison.csv`
 - `[LANGKAH 7]` → `run_summary.json`
 
-Artefak tersimpan di `MyDrive/LBC_CNN_Swin_SVM_Results_v2`. Tidak ada angka yang ditebak.
+Artefak tersimpan di `MyDrive/LBC_CNN_Swin_SVM_Results`. Tidak ada angka yang ditebak.
 
 ## Yang belum selesai
 

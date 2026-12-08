@@ -2,7 +2,7 @@
 hasil tuning, evaluasi berulang, dan uji signifikansi.
 
 Seluruh angka diambil dari eksekusi Colab pada CNN_Swin_SVM_LBC_Experiment_v2.ipynb
-(lihat results_v2/ dan keluaran [CELL 5a], [CELL 5b], [CELL 8]).
+(lihat results/ dan keluaran [CELL 17], [CELL 18], [CELL 25]).
 """
 from pathlib import Path
 
@@ -480,7 +480,7 @@ r = header(ws, r, ["Protokol", "Seed", "Macro-F1 EffNet", "Macro-F1 Swin-T", "De
 import csv
 
 raw = []
-csv_path = HERE / "results_v2" / "significance_results.csv"
+csv_path = HERE / "results" / "significance_results.csv"
 if csv_path.exists():
     with csv_path.open(encoding="utf-8") as fh:
         for row in csv.DictReader(fh):
