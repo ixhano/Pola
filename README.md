@@ -26,6 +26,9 @@ Setiap sel kode diawali komentar `# [LANGKAH x] ...` sehingga bisa dicari dengan
 | `[LANGKAH 6a]` | Metrik per kelas dan confusion matrix | detik |
 | **`[LANGKAH 6b]`** | **Bootstrap per slide** — sel yang diperbaiki di commit `05bf267` | ~1 menit |
 | **`[LANGKAH 7]`** | **Simpan artefak dan `run_summary.json`** | detik |
+| **`[LANGKAH 8]`** | **Uji signifikansi: 20 seed tambahan (P1, P2) + Wilcoxon** | 1–3 menit |
+
+> `[LANGKAH 8]` opsional tetapi disarankan: dengan 5 seed, uji Wilcoxon dua sisi tidak dapat mencapai p < 0,05 (p minimum eksak 0,0625). Dengan 20 seed, batas itu turun ke 2 × 10⁻⁶ sehingga uji menjadi mungkin.
 
 > Bila runtime sudah mati, cukup `Runtime → Run all`. Fitur tersimpan di `feature_cache/`, jadi `[LANGKAH 4]` tidak mengulang ekstraksi.
 
