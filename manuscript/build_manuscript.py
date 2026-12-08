@@ -213,7 +213,8 @@ para("Swin Transformer menempati posisi antara: attention dibatasi pada jendela 
      "dengan penggabungan patch bertahap sehingga menghasilkan peta fitur hierarkis seperti CNN "
      "[15]. EfficientNet menggunakan compound scaling untuk menyeimbangkan kedalaman, lebar, dan "
      "resolusi [14]. Keduanya telah dipakai pada sitologi serviks, baik sebagai backbone end-to-end "
-     "maupun sebagai ekstraktor fitur dengan classifier eksternal [3]\u2013[8]. Karena itu, "
+     "maupun sebagai ekstraktor fitur dengan classifier eksternal [3]\u2013[8], dan varian "
+     "multi-skala dikembangkan khusus untuk domain ini [9], [10]. Karena itu, "
      "perbandingan CNN dan Transformer pada domain ini bukan hal baru, dan penelitian ini tidak "
      "mengklaim kebaruan pada kombinasi arsitektur.")
 
@@ -224,7 +225,8 @@ para("Persoalan yang diangkat berada pada tingkat metodologis. Citra pada datase
      "pewarnaan dan pencahayaan yang tidak relevan secara sitologis.")
 
 para("Indikasi besarnya dampak terlihat dari kontras dalam literatur. Studi yang melaporkan akurasi "
-     "97\u201399% umumnya memakai pembagian tingkat citra atau tidak merincinya [3], [6], sedangkan "
+     "97\u201399% umumnya memakai pembagian tingkat citra atau tidak merincinya [3], [6], [13], "
+     "sedangkan "
      "studi yang secara eksplisit memakai pembagian kelompok berbasis nama berkas pada dataset 962 "
      "citra yang sama hanya memperoleh akurasi 83,33% dan Macro-F1 0,6389 [5]. Selisih sekitar 16 "
      "poin tersebut belum pernah diukur secara terkendali dalam satu eksperimen.")
@@ -644,9 +646,9 @@ refs = [
  "ONE, vol. 21, no. 6, p. e0351063, 2026, doi: 10.1371/journal.pone.0351063.",
 
  "A. Srazh, A. Altaibek, M. Nurtas, J. Amankulov, L. Adiat, and K. Akimtay, \u201cDeep learning and "
- "dimensionality reduction using PCA and LDA for cervical cancer diagnosis,\u201d in CEUR Workshop "
- "Proceedings, vol. 4224, paper 18, 2026. [Online]. Available: "
- "https://ceur-ws.org/Vol-4224/Paper18.pdf",
+ "dimensionality reduction using PCA and LDA for cervical cancer diagnosis,\u201d in Proc. Workshop on "
+ "Artificial Intelligence (AI 2025), CEUR Workshop Proceedings, vol. 4224, 2026, paper 18. [Online]. "
+ "Available: https://ceur-ws.org/Vol-4224/Paper18.pdf",
 
  "Y. Yamagishi and S. Hanaoka, \u201cBenchmarking image models including CNNs, Transformers, and hybrid "
  "architectures for cervical cell classification,\u201d in Proc. IEEE 22nd Int. Symp. Biomed. Imaging "
