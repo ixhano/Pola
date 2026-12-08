@@ -147,7 +147,7 @@ r.font.superscript = True
 
 para("1Program Studi Magister Ilmu Komputer, Sekolah Pascasarjana, IPB University, Bogor, Indonesia",
      style="IEEE Author Affiliation")
-para("[alamat surel penulis]", style="IEEE Author Email")
+para("ihsan.akbarr@gmail.com", style="IEEE Author Email")
 
 brk = doc.add_paragraph()
 brk.paragraph_format.space_before = Pt(0)
