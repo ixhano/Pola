@@ -635,18 +635,22 @@ refs = [
  "for enhancing cervical cancer classification,\u201d Frontiers in Oncology, vol. 14, p. 1392301, "
  "2024, doi: 10.3389/fonc.2024.1392301.",
 
- "Multi-scale window transformer for cervical cytopathology image recognition, 2024. [Online]. "
- "Available: https://pmc.ncbi.nlm.nih.gov/articles/PMC11046249/",
+ "J. Yi, X. Liu, S. Cheng, L. Chen, and S. Zeng, \u201cMulti-scale window transformer for cervical "
+ "cytopathology image recognition,\u201d Computational and Structural Biotechnology Journal, vol. 24, "
+ "pp. 314\u2013321, 2024, doi: 10.1016/j.csbj.2024.04.028.",
 
- "Multi-scale feature integration with enhanced cytomorph for high-accuracy cervical cytology "
- "classification, PLOS ONE, 2026, doi: 10.1371/journal.pone.0351063.",
+ "E. \u0130lgazi K\u0131l\u0131\u00e7 and \u015e. K\u0131l\u0131\u00e7, \u201cMulti-scale feature "
+ "integration with enhanced cytomorph for high-accuracy cervical cytology classification,\u201d PLOS "
+ "ONE, vol. 21, no. 6, p. e0351063, 2026, doi: 10.1371/journal.pone.0351063.",
 
- "Deep learning and dimensionality reduction using PCA and LDA for cervical cancer diagnosis, in "
- "CEUR Workshop Proceedings, vol. 4224, paper 18, 2026. [Online]. Available: "
+ "A. Srazh, A. Altaibek, M. Nurtas, J. Amankulov, L. Adiat, and K. Akimtay, \u201cDeep learning and "
+ "dimensionality reduction using PCA and LDA for cervical cancer diagnosis,\u201d in CEUR Workshop "
+ "Proceedings, vol. 4224, paper 18, 2026. [Online]. Available: "
  "https://ceur-ws.org/Vol-4224/Paper18.pdf",
 
- "Benchmarking image models including CNNs, Transformers, and hybrid architectures for cervical cell "
- "classification, in Proc. IEEE Int. Symp. Biomed. Imaging, 2025, doi: 10.1109/isbi60581.2025.10980788.",
+ "Y. Yamagishi and S. Hanaoka, \u201cBenchmarking image models including CNNs, Transformers, and hybrid "
+ "architectures for cervical cell classification,\u201d in Proc. IEEE 22nd Int. Symp. Biomed. Imaging "
+ "(ISBI), 2025, pp. 1\u20135, doi: 10.1109/ISBI60581.2025.10980788.",
 
  "M. A. Valles-Coral et al., \u201cApplication of artificial intelligence in cervical cytology: A "
  "systematic review of deep learning models, datasets, and reported metrics,\u201d Frontiers in Big "
