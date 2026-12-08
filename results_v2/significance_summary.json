@@ -1,0 +1,72 @@
+{
+  "n_signif_seeds": 20,
+  "signif_seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119
+  ],
+  "config": {
+    "svc__C": 1,
+    "svc__gamma": "scale",
+    "svc__class_weight": "balanced"
+  },
+  "note": "P1/P2 memakai 20 seed tambahan (100-119). P3 hanya 4 lipatan karena LSIL dan SCC masing-masing hanya memiliki 4 slide, sehingga p minimum eksaknya 0,125 dan hasil P3 dilaporkan sebagai deskriptif, bukan uji konfirmatori.",
+  "summary": [
+    {
+      "protocol": "P1_image",
+      "n_pairs": 20,
+      "delta_mean": 0.0362076184732476,
+      "delta_median": 0.03893776157543366,
+      "delta_sd": 0.02641562629984909,
+      "n_positive": 18,
+      "n_negative": 2,
+      "p_min_exact_two_sided": 1.9073486328125e-06,
+      "n_zeros": 0,
+      "wilcoxon_stat": 4.0,
+      "wilcoxon_p": 1.33514404296875e-05
+    },
+    {
+      "protocol": "P2_slide_group",
+      "n_pairs": 20,
+      "delta_mean": 0.030121200523891077,
+      "delta_median": 0.01847876806257065,
+      "delta_sd": 0.05569055461223658,
+      "n_positive": 16,
+      "n_negative": 4,
+      "p_min_exact_two_sided": 1.9073486328125e-06,
+      "n_zeros": 0,
+      "wilcoxon_stat": 40.0,
+      "wilcoxon_p": 0.013616561889648438
+    },
+    {
+      "protocol": "P3_group_cv",
+      "n_pairs": 4,
+      "delta_mean": 0.017412263131093286,
+      "delta_median": 0.0007447798474494172,
+      "delta_sd": 0.07350462586089229,
+      "n_positive": 2,
+      "n_negative": 2,
+      "p_min_exact_two_sided": 0.125,
+      "n_zeros": 0,
+      "wilcoxon_stat": NaN,
+      "wilcoxon_p": NaN
+    }
+  ]
+}

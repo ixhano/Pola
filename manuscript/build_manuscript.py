@@ -1,5 +1,6 @@
 """Membangun naskah JEPIN di atas template, mengikuti alur matriks kata kunci."""
 import copy
+import re
 from pathlib import Path
 from docx import Document
 from docx.shared import Pt, Inches
@@ -30,6 +31,21 @@ assert final_sectpr is not None
 for ch in children:
     if ch is not final_sectpr:
         body.remove(ch)
+
+
+def add_runs(p, text, size=None, bold=False, italic=False):
+    """Tambahkan run ke paragraf; ^{...} menjadi superscript."""
+    for k, part in enumerate(re.split(r"\^\{([^}]*)\}", text)):
+        if not part:
+            continue
+        r = p.add_run(part)
+        r.bold = bold
+        r.italic = italic
+        if k % 2 == 1:
+            r.font.superscript = True
+        if size:
+            r.font.size = Pt(size)
+    return p
 
 
 def para(text="", style="IEEE Paragraph", bold_prefix=None, size=None,
@@ -109,10 +125,7 @@ def add_table(rows, header_rows=1, size=8):
                                  else "IEEE Table Cell"]
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER if (i < header_rows or j > 0) \
                 else WD_ALIGN_PARAGRAPH.LEFT
-            r = p.add_run(str(val))
-            r.font.size = Pt(size)
-            if i < header_rows:
-                r.bold = True
+            add_runs(p, str(val), size=size, bold=(i < header_rows))
             p.paragraph_format.space_before = Pt(1)
             p.paragraph_format.space_after = Pt(1)
     # jaga tabel tetap utuh dalam satu halaman
@@ -169,11 +182,11 @@ p.add_run(
     "mencapai 0,9394 (EfficientNet-B0) dan 0,9798 (Swin-T); nilainya turun menjadi 0,6055 dan 0,6376 "
     "pada P2, serta 0,6024 dan 0,6198 pada P3. Recall kelas Squamous Cell Carcinoma turun dari "
     "0,745\u20130,945 menjadi 0,124\u20130,273. Selisih Swin-T dikurangi EfficientNet-B0 menyusut dari "
-    "+0,040 menjadi +0,008 pada median P2 dan +0,017 pada P3, dengan interval kepercayaan bootstrap per "
-    "slide yang mencakup nol pada empat dari lima seed P1 dan tiga dari lima seed P2. Tidak ditemukan "
-    "bukti bahwa salah satu paradigma unggul secara konsisten. Dapat disimpulkan bahwa pada dataset "
-    "sitologi berskala kecil, unit pengelompokan pembagian data menentukan besaran maupun arah "
-    "kesimpulan perbandingan arsitektur, sehingga pelaporannya bersifat wajib.")
+    "+0,040 menjadi +0,008 pada median P2 dan +0,017 pada P3. Uji Wilcoxon atas 20 seed tambahan "
+    "menunjukkan arah selisih yang konsisten positif (p < 0,001 pada P1 dan p = 0,014 pada P2), tetapi "
+    "besarannya tidak presisi dan berbalik arah di bawah konfigurasi tuning. Dapat disimpulkan bahwa "
+    "pada dataset sitologi berskala kecil, unit pengelompokan pembagian data menentukan besaran maupun "
+    "arah kesimpulan perbandingan arsitektur, sehingga pelaporannya bersifat wajib.")
 
 p = doc.add_paragraph(style="IEEE Abtract")
 r = p.add_run("Kata kunci\u2014")
@@ -371,6 +384,14 @@ para("Metrik utama adalah Macro-F1, dengan pendukung balanced accuracy, precisio
      "decision_function tanpa kalibrasi probabilitas, sehingga nilainya tidak dapat dibandingkan "
      "langsung dengan studi yang melaporkan AUC dari probabilitas Platt.")
 
+para("Ketidakpastian pada dua tingkat diukur secara terpisah karena keduanya menjawab pertanyaan yang "
+     "berbeda. Presisi besaran selisih pada satu pembagian data diukur dengan interval bootstrap. "
+     "Konsistensi arah selisih lintas pembagian data diukur dengan uji Wilcoxon berpasangan dua sisi "
+     "atas selisih Macro-F1 dari 20 seed tambahan (100\u2013119) untuk P1 dan P2. P3 tidak diuji "
+     "secara konfirmatori karena hanya tersedia empat lipatan, sehingga p eksak terkecil yang mungkin "
+     "adalah 0,125; hasilnya dilaporkan sebagai deskriptif. Uji nonparametrik dipilih karena selisih "
+     "berpasangan tidak dapat diasumsikan menyebar normal pada ukuran sampel sekecil ini.")
+
 # ============================== IV. HASIL ==============================
 heading("Hasil", 1)
 
@@ -446,15 +467,31 @@ figure(FIG + r"\fig2_selisih_ci.png",
        "Gambar. 3  Selisih Macro-F1 (Swin-T \u2212 EfficientNet-B0) beserta interval kepercayaan 95% "
        "bootstrap per slide untuk setiap seed. Garis vertikal menandai selisih nol.", width=3.0)
 
+para("Uji Wilcoxon berpasangan atas 20 seed tambahan memisahkan dua hal yang sering tercampur dalam "
+     "pembacaan interval kepercayaan, yaitu konsistensi arah dan presisi besaran. Hasilnya disajikan "
+     "pada Tabel VI. Pada P1 selisih positif pada 18 dari 20 seed dengan p < 0,001. "
+     "Pada P2 selisih tetap positif pada 16 dari 20 seed dengan p = 0,014, meskipun simpangan bakunya "
+     "(0,0557) lebih dari dua kali simpangan baku P1 (0,0264). P3 tidak diuji karena p eksak terkecil "
+     "yang mungkin adalah 0,125; nilai p pada Tabel VI untuk P3 karena itu dikosongkan.",
+     space_before=4)
+
+table_caption("TABEL VI\nUji Wilcoxon Berpasangan atas Selisih Macro-F1 (20 Seed Tambahan)")
+add_table([
+    ["Protokol", "n", "\u0394 rata", "\u0394 med", "Simp. baku", "+/\u2212", "p"],
+    ["P1", "20", "+0,0362", "+0,0389", "0,0264", "18/2", "< 0,001"],
+    ["P2", "20", "+0,0301", "+0,0185", "0,0557", "16/4", "0,014"],
+    ["P3", "4", "+0,0174", "+0,0007", "0,0735", "2/2", "\u2014"],
+], size=7)
+
 heading("Sensitivitas Konfigurasi Classifier (H4)", 2)
-para("Tabel VI membandingkan konfigurasi tuned dan fixed. Pada P1 perbedaan keduanya dapat "
+para("Tabel VII membandingkan konfigurasi tuned dan fixed. Pada P1 perbedaan keduanya dapat "
      "diabaikan. Pada P2, tuning justru memilih hiperparameter yang lebih buruk saat diuji untuk "
      "Swin-T: Macro-F1 0,4748 berbanding 0,6376 pada konfigurasi fixed, dengan selisih \u22120,1628. "
      "Penyebabnya adalah cross-validation pada tingkat grup dengan hanya 41 slide latih, yang "
      "menghasilkan skor validasi sangat bising (Macro-F1 0,4240) sehingga pemilihan hiperparameter "
      "tidak stabil.")
 
-table_caption("TABEL VI\nPerbandingan Konfigurasi Tuned dan Fixed")
+table_caption("TABEL VII\nPerbandingan Konfigurasi Tuned dan Fixed")
 add_table([
     ["Protokol", "Model", "tuned", "fixed", "Selisih"],
     ["P1", "EfficientNet-B0", "0,9377", "0,9394", "\u22120,0017"],
@@ -463,13 +500,13 @@ add_table([
     ["P2", "Swin-T", "0,4748", "0,6376", "\u22120,1628"],
 ])
 
-para("Recall per kelas disajikan pada Tabel VII dan Gambar 4. Pola yang paling menonjol adalah "
+para("Recall per kelas disajikan pada Tabel VIII dan Gambar 4. Pola yang paling menonjol adalah "
      "runtuhnya kelas SCC. Pada P1, recall SCC 0,745 untuk EfficientNet-B0 dan 0,945 untuk Swin-T. "
      "Pada P2 dan P3 nilainya turun menjadi 0,124\u20130,273 pada kedua model. Penurunan ini terjadi "
      "pada kedua backbone sehingga bukan ciri satu arsitektur, melainkan konsekuensi dari hanya empat "
      "slide SCC di seluruh dataset.", space_before=4)
 
-table_caption("TABEL VII\nRecall per Kelas (Rata-rata Lintas Seed atau Lipatan)")
+table_caption("TABEL VIII\nRecall per Kelas (Rata-rata Lintas Seed atau Lipatan)")
 add_table([
     ["Protokol", "Model", "NILM", "LSIL", "HSIL", "SCC"],
     ["P1", "EfficientNet-B0", "0,996", "1,000", "0,952", "0,745"],
@@ -527,6 +564,14 @@ para("Sebaran antar-seed menegaskan hal tersebut. Simpangan baku selisih pada P2
      "kesimpulan secara besar. Estimasi P3 yang memakai seluruh slide karena itu lebih dapat "
      "diandalkan meskipun tetap terbatas.")
 
+para("Uji Wilcoxon melengkapi gambaran tersebut dengan memisahkan dua pertanyaan yang berbeda. "
+     "Pertanyaan pertama, apakah arah keunggulan Swin-T konsisten, dijawab tegas: ya, pada 18 dari 20 "
+     "seed P1 dan 16 dari 20 seed P2. Pertanyaan kedua, seberapa presisi besarannya pada satu pembagian "
+     "data, dijawab tegas pula: tidak presisi. Keduanya benar sekaligus karena berasal dari sumber "
+     "variasi yang berbeda, yaitu variasi antar-pembagian data dan variasi antar-resample di dalam satu "
+     "pembagian. Implikasi praktisnya, signifikansi arah tidak boleh dilaporkan sebagai bukti bahwa "
+     "selisihnya besar atau dapat diandalkan untuk memilih model pada satu pembagian tertentu.")
+
 heading("Konsekuensi bagi Praktik Tuning (H4)", 2)
 para("Tuning otomatis dengan cross-validation grup yang hanya berisi 41 slide latih menghasilkan "
      "hiperparameter yang lebih buruk saat diuji. Ini bukan keanehan satu kali: skor cross-validation "
@@ -546,7 +591,9 @@ para("Temuan tersebut konsisten dengan dua hasil literatur lain. Valles-Coral et
      "perbedaan antar-backbone tidak signifikan setelah koreksi Holm, dan urutan peringkat berubah "
      "antara evaluasi internal dan locked test [4]. Tolok ukur ISBI 2025 juga melaporkan margin kecil "
      "antararsitektur ketika protokol disamakan [12]. Keduanya menunjuk kesimpulan yang sama: pada "
-     "dataset sitologi berskala kecil, pilihan backbone bukan penentu utama kinerja.")
+     "dataset sitologi berskala kecil, pilihan backbone bukan penentu utama kinerja. Hasil uji "
+     "Wilcoxon pada penelitian ini sejalan: arah perbedaan konsisten, tetapi besarannya tidak pernah "
+     "melampaui 0,04 Macro-F1 pada protokol jujur, sehingga tidak bermakna secara praktis.")
 
 heading("Implikasi dan Keterbatasan", 2)
 para("Dari sisi metodologis, ada empat implikasi yang dapat langsung diterapkan. Laporkan unit "
@@ -578,10 +625,10 @@ para("Kesimpulan disusun sebagai jawaban langsung atas keempat tujuan yang dirum
 mpo("T1", "Dataset LBC empat kelas yang digunakan memuat 962 citra, tetapi hanya 61 slide yang "
           "menjadi unit independen. Tidak ditemukan duplikat identik, sehingga proteksi berbasis hash "
           "tidak berfungsi, dan seluruh evaluasi harus berlapis slide.")
-mpo("T2", "Tidak ditemukan bukti konsisten bahwa salah satu backbone unggul. Pada protokol tingkat "
-          "citra, Swin-T tampak lebih baik dengan selisih +0,040, tetapi interval kepercayaan sudah "
-          "mencakup nol pada empat dari lima seed. Pada protokol slide, selisihnya menyusut menjadi "
-          "+0,017, dan pada konfigurasi tuning berbalik menjadi \u22120,131.")
+mpo("T2", "Swin-T secara konsisten lebih unggul dalam arah, tetapi besarannya terlalu kecil untuk "
+          "bermakna. Pada 20 seed tambahan selisihnya positif pada 18 dari 20 seed di P1 (p < 0,001) "
+          "dan 16 dari 20 seed di P2 (p = 0,014), namun median P2 hanya +0,019 dan pada konfigurasi "
+          "tuning selisihnya berbalik menjadi \u22120,131.")
 mpo("T3", "Unit pengelompokan mengubah besaran maupun arah kesimpulan: Macro-F1 turun "
           "0,33\u20130,34 poin, selisih antar-backbone menyusut dari +0,040 menjadi +0,017, dan recall "
           "SCC turun dari 0,745\u20130,945 menjadi 0,124\u20130,273. Pelaporan unit pengelompokan "
