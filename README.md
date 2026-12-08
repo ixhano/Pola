@@ -9,6 +9,26 @@ Repositori eksperimen mini project Pengenalan Pola: membandingkan **EfficientNet
 | `CNN_Swin_SVM_LBC_Experiment.ipynb` | **v1 — dipertahankan sebagai rekaman** | Sudah pernah dijalankan; output eksekusinya tersimpan di dalam berkas. **Jangan dijalankan ulang** agar rekaman tidak tertimpa. Hasil test-nya tidak dapat dipakai (lihat catatan di bawah). |
 | `CNN_Swin_SVM_LBC_Experiment_v2.ipynb` | **v2 — dipakai untuk hasil** | Memperbaiki unit pengelompokan split. Menjalankan tiga protokol (image-level, slide-group, slide-group CV) secara berdampingan. Belum dijalankan. |
 
+## Peta sel
+
+Setiap sel kode diawali komentar `# [LANGKAH x] ...` sehingga bisa dicari dengan `Ctrl+F` di Colab. Jalankan berurutan.
+
+| Label | Isi | Perkiraan waktu |
+|---|---|---|
+| `[LANGKAH 0]` | Mount Drive, import, seed | detik |
+| `[LANGKAH 1]` | Lokasi dataset dan folder output | detik |
+| `[LANGKAH 2]` | Audit 962 citra, SHA-256, turunkan `slide_id` | ~1 menit |
+| `[LANGKAH 3a]` | Definisi pembentuk manifest split (P1/P2/P3) | detik |
+| `[LANGKAH 3b]` | Rekap ukuran split semua seed dan lipatan | detik |
+| `[LANGKAH 4]` | Ekstraksi fitur beku EfficientNet-B0 & Swin-T | 5–15 menit (cache: detik) |
+| `[LANGKAH 5a]` | Metrik, pipeline SVM, tuning GridSearchCV | beberapa menit |
+| `[LANGKAH 5b]` | Evaluasi berulang semua protokol | beberapa menit |
+| `[LANGKAH 6a]` | Metrik per kelas dan confusion matrix | detik |
+| **`[LANGKAH 6b]`** | **Bootstrap per slide** — sel yang diperbaiki di commit `05bf267` | ~1 menit |
+| **`[LANGKAH 7]`** | **Simpan artefak dan `run_summary.json`** | detik |
+
+> Bila runtime sudah mati, cukup `Runtime → Run all`. Fitur tersimpan di `feature_cache/`, jadi `[LANGKAH 4]` tidak mengulang ekstraksi.
+
 ## Cara menjalankan v2
 
 Buka `CNN_Swin_SVM_LBC_Experiment_v2.ipynb` di Google Colab, aktifkan GPU (opsional — fitur di-cache sehingga penggantian split tidak perlu ekstraksi ulang), lalu jalankan berurutan.
