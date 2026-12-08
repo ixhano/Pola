@@ -4,10 +4,13 @@ Repositori eksperimen mini project Pengenalan Pola: membandingkan **EfficientNet
 
 ## Berkas
 
-| Berkas | Status | Keterangan |
-|---|---|---|
-| `CNN_Swin_SVM_LBC_Experiment.ipynb` | **v1 — dipertahankan sebagai rekaman** | Sudah pernah dijalankan; output eksekusinya tersimpan di dalam berkas. **Jangan dijalankan ulang** agar rekaman tidak tertimpa. Hasil test-nya tidak dapat dipakai (lihat catatan di bawah). |
-| `CNN_Swin_SVM_LBC_Experiment_v2.ipynb` | **v2 — dipakai untuk hasil** | Memperbaiki unit pengelompokan split. Menjalankan tiga protokol (image-level, slide-group, slide-group CV) secara berdampingan. Belum dijalankan. |
+| Berkas | Keterangan |
+|---|---|
+| `CNN_Swin_SVM_LBC_Experiment.ipynb` | Notebook eksperimen utama. Sudah dijalankan; output eksekusi tersimpan di dalam berkas. |
+| `Skenario Percobaan.xlsx` | Rancangan percobaan, 32 kombinasi hiperparameter, hasil tuning, evaluasi berulang, dan uji signifikansi. |
+| `template-jepin.docx` | Template naskah JEPIN (dua kolom A4). |
+| `manuscript/` | Naskah dan gambar. |
+| `results_v2/` | Artefak signifikansi (CSV/JSON) hasil eksekusi. |
 
 ## Peta sel
 
@@ -24,31 +27,29 @@ Setiap sel kode diawali komentar `# [CELL x] ...` sehingga bisa dicari dengan `C
 | `[CELL 5a]` | Metrik, pipeline SVM, tuning GridSearchCV | beberapa menit |
 | `[CELL 5b]` | Evaluasi berulang semua protokol | beberapa menit |
 | `[CELL 6a]` | Metrik per kelas dan confusion matrix | detik |
-| **`[CELL 6b]`** | **Bootstrap per slide** — sel yang diperbaiki di commit `05bf267` | ~1 menit |
-| **`[CELL 7]`** | **Simpan artefak dan `run_summary.json`** | detik |
-| **`[CELL 8]`** | **Uji signifikansi: 20 seed tambahan (P1, P2) + Wilcoxon** | 1–3 menit |
+| `[CELL 6b]` | Bootstrap per slide | ~1 menit |
+| `[CELL 7]` | Simpan artefak dan `run_summary.json` | detik |
+| `[CELL 8]` | Uji signifikansi: 20 seed tambahan (P1, P2) + Wilcoxon | 1–3 menit |
 
-> `[CELL 8]` opsional tetapi disarankan: dengan 5 seed, uji Wilcoxon dua sisi tidak dapat mencapai p < 0,05 (p minimum eksak 0,0625). Dengan 20 seed, batas itu turun ke 2 × 10⁻⁶ sehingga uji menjadi mungkin.
+> `[CELL 8]` diperlukan untuk uji formal: dengan 5 seed, uji Wilcoxon dua sisi tidak dapat mencapai p < 0,05 (p minimum eksak 0,0625). Dengan 20 seed, batas itu turun ke 2 × 10⁻⁶ sehingga uji menjadi mungkin.
 
 > Bila runtime sudah mati, cukup `Runtime → Run all`. Fitur tersimpan di `feature_cache/`, jadi `[CELL 4]` tidak mengulang ekstraksi.
 
-## Cara menjalankan v2
+## Cara menjalankan
 
-Buka `CNN_Swin_SVM_LBC_Experiment_v2.ipynb` di Google Colab, aktifkan GPU (opsional — fitur di-cache sehingga penggantian split tidak perlu ekstraksi ulang), lalu jalankan berurutan.
+Buka `CNN_Swin_SVM_LBC_Experiment.ipynb` di Google Colab, aktifkan GPU (opsional — fitur di-cache sehingga penggantian split tidak perlu ekstraksi ulang), lalu jalankan berurutan.
 
 Notebook mencari kelas `NILM`, `LSIL`, `HSIL`, `SCC` di `/content/drive/MyDrive/dataset_cervical` atau `/content/drive/MyDrive/dataset_lbc`. Sesuaikan `DATA_ROOT` jika perlu.
 
-Output, cache, manifest, dan model disimpan ke `MyDrive/LBC_CNN_Swin_SVM_Results_v2`, terpisah dari hasil v1 di `MyDrive/LBC_CNN_Swin_SVM_Results`.
+Output, cache, manifest, dan model disimpan ke `MyDrive/LBC_CNN_Swin_SVM_Results_v2`.
 
-## Penting: koreksi klaim pada v1
+## Unit pengelompokan: slide, bukan hash
 
-Versi 1 memakai `sha256` sebagai `groups` pada `StratifiedGroupKFold`. Dataset ini memiliki **962 SHA-256 unik dan 0 duplikat identik**, sehingga `groups` bernilai unik per citra dan `StratifiedGroupKFold` berperilaku seperti `StratifiedKFold` biasa. Pernyataan pada dokumentasi v1 bahwa "duplikat identik dijaga agar tidak melintasi split" karena itu benar secara teknis tetapi **tidak relevan** — tidak ada duplikat yang perlu dijaga.
+Pemeriksaan SHA-256 menemukan **962 hash unik dan 0 duplikat identik** pada dataset ini. Konsekuensinya, hash tidak dapat dipakai sebagai kunci grup: setiap citra akan menjadi grup sendiri dan pembagian yang dijalankan tetap bersifat tingkat citra. Pernyataan bahwa "duplikat identik dijaga agar tidak melintasi split" benar secara teknis tetapi tidak relevan, karena tidak ada duplikat yang perlu dijaga.
 
-Unit dependensi yang sebenarnya adalah **slide**: dataset ini berisi **61 slide** (NILM 43, LSIL 4, HSIL 10, SCC 4), diturunkan dari pola nama berkas. Citra dalam satu slide berbagi kondisi akuisisi (pewarnaan, pencahayaan, kepadatan sel), sehingga pembagian tingkat citra membocorkan informasi slide ke data uji.
+Unit dependensi yang sebenarnya adalah **slide**: dataset ini berisi **61 slide** (NILM 43, LSIL 4, HSIL 10, SCC 4), diturunkan dari pola nama berkas. Citra dalam satu slide berbagi kondisi akuisisi (pewarnaan, pencahayaan, kepadatan sel), sehingga pembagian tingkat citra membocorkan informasi slide ke data uji. Rincian lengkap ada di `../Audit Hasil dan Arah Jurnal.md`.
 
-Konsekuensinya, hasil test v1 (EfficientNet-B0 Macro-F1 0,8566; Swin-T 1,0000) **tidak dapat dipakai sebagai temuan**. Rincian lengkap ada di `../Audit Hasil dan Arah Jurnal.md`.
-
-## Protokol v2
+## Protokol
 
 | Kode | Split | Tujuan |
 |---|---|---|

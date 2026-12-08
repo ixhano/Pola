@@ -19,7 +19,7 @@ Draft naskah untuk mini project Pengenalan Pola, disusun langsung di atas `../te
 
 ## Asal angka
 
-Seluruh angka berasal dari eksekusi `../CNN_Swin_SVM_LBC_Experiment_v2.ipynb` di Google Colab:
+Seluruh angka berasal dari eksekusi `../CNN_Swin_SVM_LBC_Experiment.ipynb` di Google Colab:
 
 - `[LANGKAH 0]`–`[LANGKAH 5b]` → `metrics.csv`, `per_class_metrics.csv`
 - `[LANGKAH 6b]` → `paired_bootstrap_comparison.csv`
