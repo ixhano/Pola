@@ -27,7 +27,7 @@ swin_sd = [0.0229, 0.1439, 0.0599]
 
 x = np.arange(len(labels))
 w = 0.36
-fig, ax = plt.subplots(figsize=(3.4, 2.3))
+fig, ax = plt.subplots(figsize=(3.4, 2.55))
 b1 = ax.bar(x - w/2, cnn, w, yerr=cnn_sd, capsize=3, label="EfficientNet-B0",
             color="#4C72B0", edgecolor="black", linewidth=0.5,
             error_kw=dict(elinewidth=0.8, capthick=0.8))
@@ -41,7 +41,8 @@ ax.set_yticks(np.arange(0, 1.01, 0.2))
 ax.axhline(1.0, color="grey", lw=0.5, ls=":")
 ax.grid(axis="y", lw=0.3, alpha=0.4)
 ax.set_axisbelow(True)
-ax.legend(loc="lower left", frameon=False)
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.30), ncol=2,
+          frameon=False, fontsize=6.5, handlelength=1.2, columnspacing=1.2)
 for bars in (b1, b2):
     for r in bars:
         h = r.get_height()
@@ -97,6 +98,46 @@ for name, ys in ytxt.items():
 ax.set_ylim(-0.8, y + 0.3)
 fig.tight_layout(pad=0.3)
 fig.savefig(OUT / "fig2_selisih_ci.png", dpi=400, bbox_inches="tight")
+plt.close(fig)
+
+# ---------- Gambar 4: recall per kelas (versi kolom jurnal) ----------
+recall = {
+    "P1": {"EfficientNet-B0": [0.996, 1.000, 0.952, 0.745],
+           "Swin-T": [1.000, 1.000, 0.968, 0.945]},
+    "P2": {"EfficientNet-B0": [0.993, 0.671, 0.650, 0.273],
+           "Swin-T": [1.000, 0.699, 0.804, 0.182]},
+    "P3": {"EfficientNet-B0": [0.993, 0.627, 0.656, 0.170],
+           "Swin-T": [0.992, 0.689, 0.748, 0.124]},
+}
+short = ["N", "L", "H", "S"]
+subs = {"P1": "citra", "P2": "slide-group", "P3": "group CV"}
+
+fig, axes = plt.subplots(1, 3, figsize=(3.35, 2.0), sharey=True)
+x = np.arange(4)
+w = 0.38
+for ax, proto in zip(axes, ["P1", "P2", "P3"]):
+    ax.bar(x - w / 2, recall[proto]["EfficientNet-B0"], w, label="EfficientNet-B0",
+           color="#4C72B0", edgecolor="black", linewidth=0.4)
+    ax.bar(x + w / 2, recall[proto]["Swin-T"], w, label="Swin-T",
+           color="#DD8452", edgecolor="black", linewidth=0.4)
+    ax.set_xticks(x)
+    ax.set_xticklabels(short, fontsize=6.5)
+    ax.set_title("%s\n%s" % (proto, subs[proto]), fontsize=6.2, color="#0E2841", pad=3)
+    ax.set_ylim(0, 1.05)
+    ax.set_yticks(np.arange(0, 1.01, 0.25))
+    ax.tick_params(axis="y", labelsize=6, length=2)
+    ax.grid(axis="y", lw=0.3, alpha=0.4)
+    ax.set_axisbelow(True)
+    ax.axvspan(2.55, 3.45, color="#B03A2E", alpha=0.08, zorder=0)
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+axes[0].set_ylabel("Recall", fontsize=6.5, labelpad=1)
+handles, labs = axes[0].get_legend_handles_labels()
+fig.legend(handles, labs, loc="lower center", ncol=2, frameon=False,
+           fontsize=6.2, handlelength=1.2, columnspacing=1.2,
+           bbox_to_anchor=(0.5, -0.02))
+fig.tight_layout(pad=0.25, rect=(0, 0.09, 1, 1))
+fig.savefig(OUT / "fig4_recall_per_kelas.png", dpi=500, bbox_inches="tight")
 plt.close(fig)
 
 print("OK:", [p.name for p in OUT.iterdir()])
